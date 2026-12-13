@@ -1,0 +1,112 @@
+:root {
+  color-scheme: dark;
+  --paper: #191916;
+  --ink: #f9efda;
+  --muted: #c9c1b0;
+  --accent: #ffbb65;
+  --line: #49463e;
+  font: 112.5%/1.58 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box }
+body { margin: 0 }
+article {
+  width: min(100% - 2.4rem, 39rem);
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+}
+
+/* Deep links from the two App Store localizations also work without scripts. */
+#en:not(:target), #en:target ~ #ru { display: none }
+header, footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+  font-size: .88rem;
+}
+header { padding: 1.25rem 0; border-bottom: 1px solid var(--line) }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-weight: 650;
+  letter-spacing: -.025em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand::before {
+  content: "";
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) 0 64%, var(--line) 64% 100%);
+  box-shadow: inset 0 0 0 1px var(--paper);
+  mask: radial-gradient(circle, transparent 44%, #000 47%);
+}
+header a, footer a { display: inline-flex; align-items: center; min-height: 44px }
+a {
+  color: var(--accent);
+  text-decoration-thickness: .075em;
+  text-underline-offset: .22em;
+}
+a:hover, summary:hover { color: white }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+.intro { margin: clamp(2.5rem, 9vw, 5rem) 0 2.4rem }
+h1, h2 { margin: 0; line-height: 1.14; font-weight: 640; text-wrap: balance }
+h1 {
+  font-size: clamp(2rem, 8vw, 3.8rem);
+  letter-spacing: -.045em;
+  hyphens: auto;
+}
+.legal h1 { font-size: clamp(1.7rem, 6.05vw, 3rem) }
+h2 { font-size: 1.4rem; letter-spacing: -.025em; margin-top: 2.3rem }
+p, ol { margin: .75rem 0; color: var(--muted) }
+.intro p { max-width: 33rem; font-size: 1.1rem; margin-top: 1rem }
+time { display: block; color: var(--muted); font-size: .88rem; margin-top: 1rem }
+strong { color: var(--ink); font-weight: 580 }
+ol { padding-left: 1.6rem }
+li { margin-block: .4rem }
+li::marker { color: var(--accent) }
+details { border-bottom: 1px solid var(--line) }
+details:first-of-type { border-top: 1px solid var(--line) }
+details[open] { padding-bottom: .95rem }
+summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.15rem 0;
+  line-height: 1.4;
+  font-weight: 590;
+}
+summary::-webkit-details-marker { display: none }
+summary::after {
+  content: "";
+  flex: none;
+  width: .56rem;
+  height: .56rem;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: translate(-.28rem, -.14rem) rotate(45deg);
+}
+details[open] summary::after { transform: translate(-.28rem, .14rem) rotate(225deg) }
+details p:first-of-type, details ol { margin-top: 0 }
+.email { font-size: 1.2rem; font-weight: 580 }
+footer {
+  margin-top: 3.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  padding: 1.3rem 0 2.5rem;
+}
+@media (max-width: 420px) {
+  :root { font-size: 100% }
+  article { width: calc(100% - 2rem) }
+  .legal h1 { font-size: clamp(1.28rem, 6vw, 1.7rem) }
+}
